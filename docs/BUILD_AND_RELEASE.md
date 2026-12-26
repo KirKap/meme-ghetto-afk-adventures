@@ -7,7 +7,7 @@
   - `Godot_v4.4.1-stable_win64.exe`
   - `Godot_v4.4.1-stable_win64_console.exe`
   - `tools/templates/windows_release_x86_64.exe` (из `export_templates.tpz` той же версии).
-- Для подписи релиза (только владелец): Windows CNG-ключ `MemeGhetto.AFK.Release.1`, `gh` CLI с аккаунтом `Acronus1x`.
+- Для подписи релиза (только владелец форка): Windows CNG-ключ `MemeGhetto.AFK.Release.KirKap.1`, `gh` CLI с аккаунтом `KirKap`; обновления и релизы ведутся в форке `KirKap/meme-ghetto-afk-adventures` (оригинал — `Acronus1x/meme-ghetto-afk-adventures`).
 - Каталоги `tools/`, `build/`, `dist/`, `qa/` в `.gitignore` и в репозиторий не входят.
 
 ## 2. Сборка игры — `./build.ps1`
@@ -54,7 +54,7 @@
 
 ### Ключ — `./scripts/key.ps1 [-Initialize]`
 
-- Имя ключа в CNG: `MemeGhetto.AFK.Release.1`, провайдер `MicrosoftSoftwareKeyStorageProvider`, неэкспортируемый (`ExportPolicy=None`), ECDSA P-256.
+- Имя ключа в CNG: `MemeGhetto.AFK.Release.KirKap.1`, провайдер `MicrosoftSoftwareKeyStorageProvider`, неэкспортируемый (`ExportPolicy=None`), ECDSA P-256. Ключ форка был создан с `-Initialize` при замене `launcher/public.key` на публичную часть нового ключа.
 - Проверяет совпадение публичной части с `launcher/public.key`.
 - `-Initialize` создаёт ключ и `launcher/public.key` только если ключа и файла ещё нет; в существующем проекте запускать нельзя (иначе лаунчеры перестанут принимать подписи).
 
@@ -69,7 +69,7 @@
 
 ### `-Mode Draft -Approve Draft-vX`
 
-Требует: совпадение имени `X.Y.Z` с `project.godot`, чистый HEAD = квитанции, неизменность ассетов/`PATCHNOTES.md`, аккаунт `gh` = `Acronus1x`, репозиторий публичный, HEAD в `main` совпадает. Создаёт черновик GitHub Release с тегом `vX` и 4 ассетами (запрещено перезаписывать существующий тег/релиз, версия должна превышать latest).
+Требует: совпадение имени `X.Y.Z` с `project.godot`, чистый HEAD = квитанции, неизменность ассетов/`PATCHNOTES.md`, аккаунт `gh` = `KirKap`, репозиторий `KirKap/meme-ghetto-afk-adventures` публичный, HEAD в `main` совпадает. Создаёт черновик GitHub Release с тегом `vX` и 4 ассетами (запрещено перезаписывать существующий тег/релиз, версия должна превышать latest).
 
 ### `-Mode Publish -Approve Publish-vX`
 

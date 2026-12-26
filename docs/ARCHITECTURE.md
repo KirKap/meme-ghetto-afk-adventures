@@ -34,7 +34,7 @@
 │   └── build.cmd               # сборка через MSVC (cl /LD) → game/mga_guard.dll
 ├── scripts/
 │   ├── package.ps1             # упаковка ZIP, сборка manifest.json и подпись manifest.sig
-│   ├── key.ps1                 # доступ к ключу CNG владельца MemeGhetto.AFK.Release.1
+│   ├── key.ps1                 # доступ к ключу CNG владельца форка MemeGhetto.AFK.Release.KirKap.1
 │   ├── icon.ps1                # встраивание emblem.ico в AFK.exe
 │   └── release.ps1             # DryRun / Draft / Publish
 ├── tests/
@@ -192,7 +192,7 @@ band.gd ─► gear_variants.gd, regions.json, effects.json, enemy_frames.json, 
 - `Engine` — ядро без UI (используется и в тестах). Установка в `root/<версия>-<guid>/`; указатель `root/active.json` = `{active, previous}`; файл-замок `update.lock` против параллельных установок; `Lease()` берёт `instance.lock` в `%APPDATA%\MemeGhettoAFKAdventures` для проверки, запущена ли игра.
 - Манифест и подпись: `manifest.json` + `manifest.sig` (ECDSA P-256, SHA-256, IEEE P1363 64 байта), публичный ключ встроен в сборку (`launcher/public.key`, EmbeddedResource "Public"). Верифицируются: схема, версии, платформа, имена файлов (ровно 6: `AFK.exe`, `AFK.pck`, `mga_guard.dll`, `README.txt`, `Godot.txt`, `OFL.txt`), размеры/hash.
 - `Fetch` — докачка по HTTP Range с `github.com/...` (разрешены только github.com, api.github.com, release-assets.githubusercontent.com, objects.githubusercontent.com; только https, без userinfo и нестандартных портов; до 6 редиректов). `Extract` защищён от Zip Slip и лишних файлов.
-- `Latest()` читает `api.github.com/repos/Acronus1x/meme-ghetto-afk-adventures/releases/latest`, требует не draft/prerelease, тег `vX.Y.Z`, наличие 4 ассетов.
+- `Latest()` читает `api.github.com/repos/KirKap/meme-ghetto-afk-adventures/releases/latest` (форк; оригинал — `Acronus1x/meme-ghetto-afk-adventures`), требует не draft/prerelease, тег `vX.Y.Z`, наличие 4 ассетов.
 - Локальный комплект: папка `packages/` рядом с лаунчером (`manifest.json`, `manifest.sig`, `AFK-Adventures-win-x64.zip`).
 - `Main.cs`/`Main.xaml` — WPF-окно: кнопки «Проверить обновления», «Восстановить файлы», «Изменить папку», «Папка игры», «Откат», «Играть без обновления», основная кнопка (Установить/Обновить/Играть/Отменить/Восстановить), чекбокс автообновления, прогресс-бар, описание релиза. Настройки — `LauncherData/settings.json` рядом с EXE. Автозапуск обновления при старте, если включено. При запуске игры лаунчер закрывается.
 

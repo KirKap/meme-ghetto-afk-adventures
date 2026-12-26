@@ -25,6 +25,7 @@ public partial class Main:Window {
  public Main(){
   InitializeComponent();
   VersionText.Text="Лаунчер  "+Engine.AppVersion+"   /   Windows x64";
+  VersionText.ToolTip="Обновления: https://github.com/"+Engine.Repo;
   var cuts=JsonSerializer.Deserialize<int[][][]>(Application.GetResourceStream(new Uri("regions.json",UriKind.Relative)).Stream)!;
   var heroes=new BitmapImage(new Uri("pack://application:,,,/trail.png"));
   var shaman=new BitmapImage(new Uri("pack://application:,,,/acronus.png"));

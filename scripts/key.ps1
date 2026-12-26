@@ -1,6 +1,6 @@
 param([switch]$Initialize)
 $ErrorActionPreference='Stop'
-$name='MemeGhetto.AFK.Release.1'
+$name='MemeGhetto.AFK.Release.KirKap.1'
 $provider=[Security.Cryptography.CngProvider]::MicrosoftSoftwareKeyStorageProvider
 $pub=Join-Path $PSScriptRoot '../launcher/public.key'
 if(![Security.Cryptography.CngKey]::Exists($name,$provider)){

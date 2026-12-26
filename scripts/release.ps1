@@ -2,7 +2,7 @@
 param([Parameter(Mandatory)][string]$Version,[ValidateSet('DryRun','Draft','Publish')][string]$Mode='DryRun',[string]$Previous,[string]$Approve)
 $ErrorActionPreference='Stop'
 Set-Location "$PSScriptRoot/.."
-$repo='Acronus1x/meme-ghetto-afk-adventures'
+$repo='KirKap/meme-ghetto-afk-adventures'
 $tag="v$Version"
 $project=Get-Content game/project.godot -Raw
 if($Version -cne ([regex]::Match($project,'config/version="(\d+\.\d+\.\d+)"')).Groups[1].Value -or !$Version){throw 'Version must match project.godot'}
@@ -46,7 +46,7 @@ if($ok.tag -cne $tag -or (git rev-parse HEAD) -cne $ok.commit -or (git status --
 if((@(Get-Checks $dir) -join ',') -ne ($ok.hashes -join ',')){throw 'Release assets changed'}
 $gh=(Get-Command gh -ErrorAction SilentlyContinue).Source
 if(!$gh){$gh="$env:ProgramFiles\GitHub CLI\gh.exe"}
-if((& $gh api user --jq .login) -cne 'Acronus1x'){throw 'Incorrect account'}
+if((& $gh api user --jq .login) -cne 'KirKap'){throw 'Incorrect account'}
 $remote=& $gh repo view $repo --json nameWithOwner,visibility --jq '.nameWithOwner+" "+.visibility'
 if($remote -cne "$repo PUBLIC"){throw 'Repository not verified'}
 $sha=& $gh api "repos/$repo/commits/main" --jq .sha

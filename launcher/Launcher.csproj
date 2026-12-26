@@ -3,7 +3,7 @@
   <OutputType>WinExe</OutputType><TargetFramework>net8.0-windows</TargetFramework>
   <UseWPF>true</UseWPF><UseWindowsForms>true</UseWindowsForms><Nullable>enable</Nullable>
   <RuntimeIdentifier>win-x64</RuntimeIdentifier><SelfContained>true</SelfContained>
-  <AssemblyName>AFK-Launcher</AssemblyName><ApplicationIcon>emblem.ico</ApplicationIcon><Version>1.2.0</Version>
+  <AssemblyName>AFK-Launcher</AssemblyName><ApplicationIcon>emblem.ico</ApplicationIcon><Version>1.2.1</Version>
   <EnableCompressionInSingleFile>true</EnableCompressionInSingleFile><PublishSingleFile>true</PublishSingleFile><IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
   <DebugType>none</DebugType><DebugSymbols>false</DebugSymbols>
  </PropertyGroup>

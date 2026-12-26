@@ -22,7 +22,7 @@ record Package(Manifest Data,byte[] Bytes,byte[] Signature,string? Local=null);
 record Pointer(string active,string? previous);
 record Transfer(long done,long total,double rate);
 class Engine {
- internal const string Repo="Acronus1x/meme-ghetto-afk-adventures", Zip="AFK-Adventures-win-x64.zip";
+ internal const string Repo="KirKap/meme-ghetto-afk-adventures", Zip="AFK-Adventures-win-x64.zip";
  internal static readonly string[] Names={"AFK.exe","AFK.pck","mga_guard.dll","README.txt","Godot.txt","OFL.txt"};
  internal static readonly string AppVersion=typeof(Engine).Assembly.GetName().Version!.ToString(3);
  readonly string root,gate;
