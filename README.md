@@ -1,5 +1,7 @@
 # Meme Ghetto · AFK Adventures
 
+> **Форк.** Это форк проекта [Acronus1x/meme-ghetto-afk-adventures](https://github.com/Acronus1x/meme-ghetto-afk-adventures). Оригинальный автор и владелец исходного кода — [Acronus1x](https://github.com/Acronus1x); исходный репозиторий подключён как `upstream`. Изменения этого форка ведутся в репозитории [KirKap/meme-ghetto-afk-adventures](https://github.com/KirKap/meme-ghetto-afk-adventures).
+
 Групповая фэнтезийная RPG для Windows x64. Бой, добыча и подбор идут автоматически. Шесть героев, две главы, пять локальных отрядов и до 24 часов офлайн-фарма.
 
 ## Игрокам
