@@ -2,7 +2,7 @@
 
 ## 1. Требования (из README.md)
 
-- Windows x64, PowerShell 7.2+, Git, .NET SDK 8 (x64), Visual Studio Build Tools с компонентом C++ x64 и Windows SDK, `tar.exe`.
+- Windows x64, PowerShell 7.2+, Git, .NET SDK 10 (x64) (закреплён в `tools/dotnet`, загрузчик `tools/dotnet-install.ps1`), Visual Studio Build Tools с компонентом C++ x64 и Windows SDK, `tar.exe`.
 - Godot **4.4.1 Standard** (не .NET): положить в `tools/`:
   - `Godot_v4.4.1-stable_win64.exe`
   - `Godot_v4.4.1-stable_win64_console.exe`
@@ -37,9 +37,9 @@
 - `game/guard.gdextension`: `entry_symbol="mga_guard_init"`, `compatibility_minimum="4.4"`, `reloadable=false`, библиотека `res://mga_guard.dll` для `windows.x86_64`.
 - Если открываете проект в редакторе напрямую — сначала соберите guard, иначе GDExtension не загрузится (в редакторе блокировка сразу освобождается, но DLL должна существовать).
 
-## 3. Лаунчер — `dotnet publish launcher -c Release -o build/launcher`
+## 3. Лаунчер — `./tools/dotnet/dotnet.exe publish launcher -c Release -o build/launcher`
 
-- `launcher/Launcher.csproj`: `net8.0-windows`, WPF + WinForms (для `FolderBrowserDialog`), `win-x64`, self-contained, single-file, compressed, `Version=1.2.0`, `AssemblyName=AFK-Launcher`, `DebugType=none`.
+- `launcher/Launcher.csproj`: `net10.0-windows`, WPF + WinForms (для `FolderBrowserDialog`), `win-x64`, self-contained, single-file, compressed, `Version=1.2.2`, `AssemblyName=AFK-Launcher`, `DebugType=none`.
 - Встроенные ресурсы: `Game/valley.png, acronus.png, crest.png, trail.png, tools.png, regions.json`, `emblem.png`, EmbeddedResource `public.key` (имя `Public`).
 - Итог: `build/launcher/AFK-Launcher.exe` (один файл).
 
@@ -62,9 +62,9 @@
 
 ### `-Mode DryRun` (локально, без сети)
 
-1. `./build.ps1` → `dotnet publish launcher -c Release -o build/launcher` → `./scripts/package.ps1 -Version X.Y.Z`.
+1. `./build.ps1` → `./tools/dotnet/dotnet.exe publish launcher -c Release -o build/launcher` → `./scripts/package.ps1 -Version X.Y.Z`.
 2. С временным `APPDATA` в `qa/` запускает headless Godot-тесты: `storage_test.gd`, `check.gd`, `test.gd`; падение при `ERROR|^miss `.
-3. `dotnet run --project tests -- <dist/vX> [<Previous>]` — приёмочные тесты лаунчера.
+3. `./tools/dotnet/dotnet.exe run --project tests -- <dist/vX> [<Previous>]` — приёмочные тесты лаунчера.
 4. Пишет локальную квитанцию `qa/vX.checked.json` (`commit`, хеши 4 ассетов, `tag`, хеш `PATCHNOTES.md`). Ничего не загружает.
 
 ### `-Mode Draft -Approve Draft-vX`
@@ -100,7 +100,7 @@
 | `game/stress.gd` | то же, `--script res://stress.gd` | 100 000 предметов: генерация, запись, догрузка, память |
 | `tests/profiles.gd` | `Godot --headless --path game --script res://../tests/profiles.gd -- create|check` (APPDATA должен содержать `/qa/`) | 5 слотов: create — живой прогон 8000 тиков + запись; check — совпадение прочитанного, оффлайн на +3600 с эквивалентен живому `run(36000)`, повторный оффлайн = 0 |
 | `tests/upgrade401.gd` | запускается в `Program.cs` (или вручную) старой (0.3.17) и новой сборкой | профили 0.3.17 мигрируют в схему 2 с тем же результатом, что живой прогон; повторный запуск не начисляет награды |
-| `tests/Program.cs` | `dotnet run --project tests -- <dir-new> [<dir-old>]` | полный приёмочный сценарий: установка, запуск, блокировка, подделка подписи, нехватка места, параллельная установка, битый ZIP/Zip Slip, отказ от схемы, оффлайн, докачка, миграция, повреждение и восстановление, запрет понижения и отката, неизменность профилей |
+| `tests/Program.cs` | `./tools/dotnet/dotnet.exe run --project tests -- <dir-new> [<dir-old>]` | полный приёмочный сценарий: установка, запуск, блокировка, подделка подписи, нехватка места, параллельная установка, битый ZIP/Zip Slip, отказ от схемы, оффлайн, докачка, миграция, повреждение и восстановление, запрет понижения и отката, неизменность профилей |
 | `guard_test.ps1` | `./guard_test.ps1 [-Release qa/lock/release]` (без прав администратора, APPDATA подменяется на `qa/lock/...`) | первый запуск создаёт `instance.lock`; второй получает exit code 2; kill первого освобождает; устаревший lock не мешает и не изменяется; read-only lock → exit code 3; в логах `AFK_READY` |
 
 Коды выхода игры при старте: `0` — успех; `2` — профиль занят (`MGA_GUARD_* = 32`); `3` — не загрузился guard / не открылся `instance.lock` / нет доступа к папке профилей.

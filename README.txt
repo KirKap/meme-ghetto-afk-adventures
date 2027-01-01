@@ -1,4 +1,4 @@
-MEME GHETTO AFK ADVENTURES   •   0.4.1   •   Windows x64
+MEME GHETTO AFK ADVENTURES   •   0.4.2   •   Windows x64
 Equipment & Buildcraft
 
 Распакуйте архив целиком. Запускайте AFK.exe рядом с AFK.pck и mga_guard.dll.

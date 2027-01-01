@@ -16,10 +16,10 @@
 
 ## Разработчикам
 
-Понадобятся PowerShell 7.2+, Git, .NET SDK 8 x64, Visual Studio Build Tools с C++ x64 и Windows SDK, tar.exe и Godot 4.4.1 Standard. Используйте официальный дистрибутив и проверьте контрольные суммы. В tools положите Godot_v4.4.1-stable_win64.exe и Godot_v4.4.1-stable_win64_console.exe, в tools/templates — windows_release_x86_64.exe из export_templates.tpz той же версии. Все команды выполняйте из корня проекта.
+Понадобятся PowerShell 7.2+, Git, .NET SDK 10 x64 (закреплён в tools/dotnet; загрузчик tools/dotnet-install.ps1), Visual Studio Build Tools с C++ x64 и Windows SDK, tar.exe и Godot 4.4.1 Standard. Используйте официальный дистрибутив и проверьте контрольные суммы. В tools положите Godot_v4.4.1-stable_win64.exe и Godot_v4.4.1-stable_win64_console.exe, в tools/templates — windows_release_x86_64.exe из export_templates.tpz той же версии. Все команды выполняйте из корня проекта.
 
 - Сборка игры — `./build.ps1`. Скрипт компилирует модуль защиты, импортирует ресурсы и экспортирует ZIP. Сначала соберите модуль через `./native/build.cmd`, если открываете проект в редакторе напрямую.
-- Сборка интерфейса — `dotnet publish launcher -c Release -o build/launcher`. Ресурсы берутся из game. Подпись пакетов доступна только владельцу.
+- Сборка интерфейса — `./tools/dotnet/dotnet.exe publish launcher -c Release -o build/launcher`. Ресурсы берутся из game. Подпись пакетов доступна только владельцу.
 - Порядок проверок и выпуска указан в [RELEASE.md](RELEASE.md).
 
 ## Права

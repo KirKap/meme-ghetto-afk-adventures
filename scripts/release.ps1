@@ -9,12 +9,14 @@ if($Version -cne ([regex]::Match($project,'config/version="(\d+\.\d+\.\d+)"')).G
 $dir="dist/$tag"
 $files='AFK-Adventures-win-x64.zip','AFK-Launcher-win-x64.zip','manifest.json','manifest.sig'
 function Assert-Result {if($LASTEXITCODE -ne 0){throw "Command failed $LASTEXITCODE"}}
+$dotnet=Join-Path $PSScriptRoot '../tools/dotnet/dotnet.exe'
+if(!(Test-Path -LiteralPath $dotnet)){$dotnet='dotnet'}
 function Get-Checks([string]$At){foreach($n in $files){(Get-FileHash "$At/$n" -Algorithm SHA256).Hash}}
 if($Mode -eq 'DryRun'){
  New-Item -ItemType Directory -Force qa|Out-Null
  & ./build.ps1
  Assert-Result
- dotnet publish launcher -c Release -o build/launcher
+ & $dotnet publish launcher -c Release -o build/launcher
  Assert-Result
  & ./scripts/package.ps1 -Version $Version
  $engine='./tools/Godot_v4.4.1-stable_win64_console.exe'
@@ -31,7 +33,7 @@ if($Mode -eq 'DryRun'){
  }finally{$env:APPDATA=$original}
  $set=@($dir)
  if($Previous){$set+=$Previous}
- dotnet run --project tests -- @set
+ & $dotnet run --project tests -- @set
  Assert-Result
  $head=git rev-parse HEAD
  Assert-Result
