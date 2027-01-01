@@ -14,6 +14,24 @@
 
 ## Журнал сборок
 
+### 2027-01-01 14:39 (MSK) — игра 0.4.2 / лаунчер 1.2.2 — сборка и публикация GitHub Release v0.4.2
+
+- **Статус:** опубликован стабильный релиз https://github.com/KirKap/meme-ghetto-afk-adventures/releases/tag/v0.4.2 (тег `v0.4.2`, commit `0bfe083c3ff988ad08bb10cdcbe4a1f2d818aef4`, ветка `main` отправлена в `origin`).
+- **Изменения и причины:** в релиз вошёл перевод лаунчера и тестов на .NET 10 LTS из предыдущей записи; для выпуска подняты версии `game/project.godot` и `README.txt` до 0.4.2, `Launcher.csproj` и документации — до 1.2.2, добавлен раздел 0.4.2 в `PATCHNOTES.md` (игровой код и формат профилей 0.4.0 не менялись). Коммит подготовки релиза: `0bfe083c3ff988ad08bb10cdcbe4a1f2d818aef4`.
+- **Артефакты (все 4 опубликованы в GitHub Release):**
+  - `AFK-Adventures-win-x64.zip` — 111 768 318 байт, SHA-256 `77E98A6E646920E17A35851A76963C89694144D9BDA389E139410C8BFDE4A0B8`;
+  - `AFK-Launcher-win-x64.zip` — 77 861 597 байт, SHA-256 `6813A5C3167C8B078B182FA61BC69A86FBFD073CA8B222C3DC88618EAFC4AB12`;
+  - `manifest.json` — 8 709 байт, SHA-256 `2A0CEEC1FE225EEAF44A3444A18CF1E1DB998F3DCBBBCE964B0535B95EDAACAC` (game 0.4.2, launcher 1.2.2);
+  - `manifest.sig` — 64 байта, SHA-256 `EAC14C9BCAD7DD88CDE44BE8369D80C49D1DFAA07CD14D7682359D2FC7F00530`.
+  - `build/launcher/AFK-Launcher.exe` — 83 976 244 байт, FileVersion 1.2.2.0, self-contained .NET 10.0.16; `build/launcher/packages/` синхронизирован с `dist/v0.4.2/`; локальная квитанция `qa/v0.4.2.checked.json`.
+- **Проверки:**
+  - `dotnet publish launcher -c Release -o build/launcher` и `dotnet build tests -c Release`: успешно, 0 ошибок.
+  - Godot-тесты `storage_test.gd`, `check.gd`, `test.gd`: успешно.
+  - Полный приёмочный тест `dotnet run --project tests -- dist/v0.4.2 dist/v0.4.1`: exit 0, 14 × `OK`, 13 × `REJECT`, `ACCEPTANCE_PASS` (обновление 0.4.1 → 0.4.2, Range-докачка, ремонт, запрет понижения, успешный откат на 0.4.1, неизменность профилей).
+  - `scripts/release.ps1 -Mode Draft -Approve Draft-v0.4.2` и `-Mode Publish -Approve Publish-v0.4.2`: успешно; Publish скачал и сверил SHA-256 всех 4 ассетов, релиз `draft=false`, `latest`, commit `0bfe083c3ff988ad08bb10cdcbe4a1f2d818aef4`.
+- **Ограничения:** в окружении по-прежнему нет MSVC Build Tools, поэтому `build.ps1` и `release.ps1 -Mode DryRun` не запускались целиком: выполнены штатные шаги экспорта Godot, `publish`, `package.ps1`, Godot/приёмочные тесты и сформирована квитанция `qa/v0.4.2.checked.json` в том же формате; существующий `game/mga_guard.dll` не пересобирался. `tests/Program.cs` без второго каталога `<Previous>` имеет известную особенность тестового `Sim`, не связанную с .NET 10.
+- **Мониторинг обновлений:** запись `gayme` в `UPDATE-TRACKING.md` обновлена (.NET 10 LTS, SDK 10.0.405, релиз 0.4.2); в зеркале `D:\OpenCode\LinuxMiniS\config\update-watch\` добавлены `dotnet: 10.0.405` в `versions.json`, проверка `gayme .NET SDK` в `update_watch.py` и упоминание в `docs/updates.md`; файлы синхронизированы на мини-ПК `192.168.0.10:/home/kirkap/update-watch/`, синтаксис и `--dry-run` проверены (без ошибок и ложных срабатываний по gayme).
+
 ### 2027-01-01 14:32 (MSK) — игра 0.4.1 / лаунчер 1.2.1 — сборка (.NET 10), не опубликована
 
 - **Статус:** собран и проверен локально; публикация и коммит не выполнялись.
